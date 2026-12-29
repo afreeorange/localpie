@@ -1,0 +1,40 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+case "$1" in
+    up)
+        container system start --enable-kernel-install
+        container delete --force pihole >/dev/null 2>&1 || true
+        mkdir -p pi-config
+        WEB_PORT=$(grep '^WEB_PORT=' .env | cut -d= -f2)
+        DNS_PORT=$(grep '^DNS_PORT=' .env | cut -d= -f2)
+        container run -d --name pihole \
+            --env-file .env \
+            -v "$PWD/pi-config:/etc/pihole" \
+            -p "127.0.0.1:${DNS_PORT:-5354}:53/udp" \
+            -p "127.0.0.1:${DNS_PORT:-5354}:53/tcp" \
+            -p "127.0.0.1:${WEB_PORT:-8080}:80/tcp" \
+            docker.io/pihole/pihole:latest
+        "$0" ip
+        echo "Point your DNS at that IP 👆. See the README for how."
+    ;;
+    ip)
+        container inspect pihole |
+            grep -o '"ipv4Address" *: *"[0-9.]*' | grep -o '[0-9.]*$'
+    ;;
+    down)
+        container stop pihole
+        container delete pihole
+    ;;
+    status)
+        container list --all
+    ;;
+    logs)
+        container logs pihole
+    ;;
+    *)
+        echo "usage: $0 up|down|ip|status|logs"
+        exit 1
+    ;;
+esac
