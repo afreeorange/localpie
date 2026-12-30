@@ -27,7 +27,7 @@ This does not survivce a reboot! Run `./localpie up`.
 
 ### Admin UI
 
-Go to http://127.0.0.1:8081/admin
+Go to http://127.0.0.1:8083/admin
 
 Password is in `.env`. To change the admin UI port, set `WEB_PORT` in `.env` (ports below 1024 need root), then run `./localpie up`.
 
