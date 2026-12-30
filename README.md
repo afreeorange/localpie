@@ -4,7 +4,7 @@ A PiHole in an Apple container that you can run locally. macOS 26+, Apple Silico
 
 ## Requirements
 
-You'll need macOS 26+ and [Apple `container`](https://github.com/apple/container). Free up ports `8081` and `5354` on localhost (they're defaults and you can change them in `.env`.)
+You'll need macOS 26+ and [Apple `container`](https://github.com/apple/container). Free up ports `8083` and `5354` on localhost (they're defaults and you can change them in `.env`.)
 
 ## Running it
 
