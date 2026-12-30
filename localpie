@@ -1,6 +1,17 @@
 #!/bin/bash
-set -e
+set -euo pipefail
+
 cd "$(dirname "$0")"
+
+if [ "$(uname)" != "Darwin" ] || [ "$(sw_vers -productVersion | cut -d. -f1)" -lt 26 ]; then
+    echo "LocalPie needs macOS 26+" >&2
+    exit 1
+fi
+
+if ! command -v container >/dev/null; then
+    echo "Apple container not installed: https://github.com/apple/container" >&2
+    exit 2
+fi
 
 case "$1" in
     up)
