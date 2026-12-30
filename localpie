@@ -48,6 +48,6 @@ case "$1" in
     ;;
     *)
         echo "usage: $0 up|down|ip|status|logs"
-        exit 1
+        exit 3
     ;;
 esac
